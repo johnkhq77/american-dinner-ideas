@@ -3,12 +3,358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>American Dinner Ideas & Meal Decider</title>
-  <meta name="description" content="Not sure what to cook tonight? Use our free Meal Decider tool to pick an American dinner idea in seconds.">
+  <title>Classic American Dinner Ideas &amp; Easy Weeknight Recipes</title>
+  <meta name="description" content="Stuck on what to cook tonight? Browse curated classic American home-cooked dinner ideas, 30-minute weeknight meals, or spin our free Meal Decider tool.">
+  <link rel="canonical" href="https://johnkhq77.github.io/american-dinner-ideas/">
+  <meta property="og:title" content="Classic American Dinner Ideas &amp; Meal Decider">
+  <meta property="og:description" content="Curated American home-cooked dinner recipes and quick weeknight meal inspiration.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #d95d39;
+      --accent-dark: #b84726;
+      --border: #e5e7eb;
+      --tag-bg: #fff1ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2b2d42 0%, #1a1c29 100%);
+      color: #ffffff;
+      padding: 64px 20px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(217, 93, 57, 0.2);
+      color: #ff9e80;
+      border: 1px solid rgba(217, 93, 57, 0.4);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    header p {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: #d1d5db;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .picker-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 48px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .picker-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .picker-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .picker-result {
+      background: var(--bg);
+      border: 1px dashed #d1d5db;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .picker-result strong {
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .picker-result span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn-secondary {
+      background: #1f2937;
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #374151;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+      margin-bottom: 52px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .meta {
+      font-size: 0.83rem;
+      color: #4b5563;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-weight: 500;
+    }
+
+    .cta-banner {
+      background: #fff1ec;
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .cta-banner p {
+      max-width: 580px;
+      margin: 0 auto 20px;
+      color: #4b5563;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-<body style="font-family: system-ui, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.6;">
-  <h1>American Dinner Ideas</h1>
-  <p>Stuck deciding what to eat tonight? Try the free <a href="https://kitchengadgetshq.com/meal-decider">Meal Decider tool</a> for instant dinner inspiration.</p>
-  <p>Find more cooking tips and tools at <a href="https://kitchengadgetshq.com">Kitchen Gadgets HQ</a>.</p>
+<body>
+
+  <header>
+    <span class="badge">CURATED RECIPE COLLECTION</span>
+    <h1>Classic American Dinner Ideas</h1>
+    <p>From 25-minute weeknight skillet meals to comforting Sunday classics—browse crowd-pleasing American home-cooked recipes or let our wheel decide for you.</p>
+    <a href="https://kitchengadgetshq.com/meal-decider" class="btn-primary">Spin the Full Meal Decider Wheel &rarr;</a>
+  </header>
+
+  <main>
+    <section class="picker-box" aria-label="Quick Dinner Generator">
+      <h2>Can't Decide What to Cook Tonight?</h2>
+      <p>Tap below for an instant dinner pick, or open the <a href="https://kitchengadgetshq.com/meal-decider" style="color: var(--accent); font-weight: 600;">Meal Decider</a> for custom filters and nearby restaurant radar.</p>
+      <div class="picker-result" id="resultBox">
+        <strong>Honey Garlic Glazed Salmon</strong>
+        <span>25 mins &bull; Sheet-pan friendly &bull; Served with roasted asparagus</span>
+      </div>
+      <button class="btn-secondary" onclick="pickDinner()">Pick Another Dinner Idea</button>
+    </section>
+
+    <section>
+      <h2 class="section-title">Popular American Home-Cooked Favorites</h2>
+      <p class="section-sub">Balanced, practical recipes built around everyday pantry staples and standard kitchen cookware.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="tag">30-MIN WEEKNIGHT</span>
+            <h3>Skillet Chicken Fajitas</h3>
+            <p>Sliced chicken breast seared with bell peppers, sweet onions, chili powder, and cumin in a hot cast-iron skillet. Serve with warm tortillas and lime.</p>
+          </div>
+          <div class="meta">Prep: 10m &bull; Cook: 15m &bull; Cast-Iron Skillet</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">COMFORT CLASSIC</span>
+            <h3>Homestyle Baked Meatloaf</h3>
+            <p>Juicy ground beef blended with breadcrumbs, herbs, and garlic, finished with a tangy brown-sugar ketchup glaze alongside creamy mashed potatoes.</p>
+          </div>
+          <div class="meta">Prep: 15m &bull; Cook: 50m &bull; Loaf Pan</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">ONE-PAN MEAL</span>
+            <h3>Sheet-Pan Sausage &amp; Veggies</h3>
+            <p>Smoked chicken or pork sausage roasted with baby potatoes, broccoli florets, and olive oil for effortless cleanup on busy weeknights.</p>
+          </div>
+          <div class="meta">Prep: 10m &bull; Cook: 25m &bull; Rimmed Baking Sheet</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">HIGH PROTEIN</span>
+            <h3>Garlic Butter Steak Bites</h3>
+            <p>Tender sirloin cubes seared to a golden crust and tossed in melted herb garlic butter. Pairs well with steamed green beans or rice.</p>
+          </div>
+          <div class="meta">Prep: 10m &bull; Cook: 10m &bull; Stainless or Cast-Iron Pan</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">FAMILY FAVORITE</span>
+            <h3>Creamy Baked Mac &amp; Cheese</h3>
+            <p>Elbow macaroni folded into a sharp cheddar and Gruyere cheese sauce, topped with toasted panko breadcrumbs and baked until bubbling.</p>
+          </div>
+          <div class="meta">Prep: 15m &bull; Cook: 25m &bull; 9x13 Baking Dish</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">LIGHT &amp; FRESH</span>
+            <h3>Turkey Taco Stuffed Peppers</h3>
+            <p>Halved bell peppers filled with seasoned ground turkey, black beans, corn, and salsa, baked tender and finished with melted Monterey Jack.</p>
+          </div>
+          <div class="meta">Prep: 15m &bull; Cook: 30m &bull; Baking Dish</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <h2>Want More Kitchen Tools &amp; Gear Guides?</h2>
+      <p>Explore practical cookware reviews, kitchen calculators, and interactive meal planners built for everyday home cooks.</p>
+      <a href="https://kitchengadgetshq.com" class="btn-primary">Visit Kitchen Gadgets HQ</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Maintained by <a href="https://kitchengadgetshq.com">Kitchen Gadgets HQ</a> &bull; Open dataset on <a href="https://github.com/johnkhq77/american-dinner-ideas">GitHub</a></p>
+  </footer>
+
+  <script>
+    const dinners = [
+      { name: "Honey Garlic Glazed Salmon", meta: "25 mins • Sheet-pan friendly • Served with roasted asparagus" },
+      { name: "Classic Smash Burgers & Oven Fries", meta: "30 mins • Cast-iron griddle • American cheese & special sauce" },
+      { name: "Slow-Cooker Pulled Pork Sandwiches", meta: "15 mins prep • Tangy BBQ glaze • Served with coleslaw" },
+      { name: "Creamy Tuscan Chicken Skillet", meta: "30 mins • Sun-dried tomatoes, spinach & parmesan cream sauce" },
+      { name: "Beef & Broccoli Stir-Fry", meta: "20 mins • Quick weeknight skillet • Served over jasmine rice" },
+      { name: "Lemon Herb Roast Chicken Thighs", meta: "40 mins • Crispy skin • Roasted carrots and baby potatoes" }
+    ];
+
+    function pickDinner() {
+      const box = document.getElementById("resultBox");
+      const pick = dinners[Math.floor(Math.random() * dinners.length)];
+      box.innerHTML = "<strong>" + pick.name + "</strong><span>" + pick.meta + "</span>";
+    }
+  </script>
+
 </body>
 </html>

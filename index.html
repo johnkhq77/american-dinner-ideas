@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Classic American Dinner Ideas &amp; Easy Weeknight Recipes</title>
-  <meta name="description" content="Stuck on what to cook tonight? Browse curated classic American home-cooked dinner ideas, 30-minute weeknight meals, or spin our free Meal Decider tool.">
+  <title>Classic American Dinner Ideas &amp; Easy Step-by-Step Recipes</title>
+  <meta name="description" content="Stuck on what to cook tonight? Browse curated classic American home-cooked dinner ideas with simple step-by-step instructions, or spin our free Meal Decider tool.">
   <link rel="canonical" href="https://johnkhq77.github.io/american-dinner-ideas/">
   <meta property="og:title" content="Classic American Dinner Ideas &amp; Meal Decider">
-  <meta property="og:description" content="Curated American home-cooked dinner recipes and quick weeknight meal inspiration.">
+  <meta property="og:description" content="Curated American home-cooked dinner recipes with step-by-step cooking instructions and quick weeknight meal inspiration.">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -19,6 +19,7 @@
       --accent-dark: #b84726;
       --border: #e5e7eb;
       --tag-bg: #fff1ec;
+      --step-bg: #f9fafb;
     }
 
     * {
@@ -37,7 +38,7 @@
     header {
       background: linear-gradient(135deg, #2b2d42 0%, #1a1c29 100%);
       color: #ffffff;
-      padding: 64px 20px;
+      padding: 60px 20px;
       text-align: center;
     }
 
@@ -48,24 +49,24 @@
       border: 1px solid rgba(217, 93, 57, 0.4);
       padding: 4px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       margin-bottom: 16px;
       letter-spacing: 0.5px;
     }
 
     header h1 {
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
       font-weight: 800;
       margin-bottom: 14px;
       line-height: 1.2;
     }
 
     header p {
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 28px;
       color: #d1d5db;
-      font-size: 1.05rem;
+      font-size: 1.03rem;
     }
 
     .btn-primary {
@@ -85,16 +86,16 @@
     }
 
     main {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 48px 20px;
+      padding: 44px 20px;
     }
 
     .picker-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px;
+      padding: 28px 22px;
       text-align: center;
       margin-bottom: 48px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -117,7 +118,7 @@
       border-radius: 10px;
       padding: 18px;
       margin-bottom: 18px;
-      min-height: 76px;
+      min-height: 78px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -125,7 +126,7 @@
     }
 
     .picker-result strong {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--accent);
     }
 
@@ -162,43 +163,83 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
       margin-bottom: 52px;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
     }
 
     .tag {
       display: inline-block;
       background: var(--tag-bg);
       color: var(--accent);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 6px;
       margin-bottom: 12px;
       width: fit-content;
+      letter-spacing: 0.3px;
     }
 
     .card h3 {
-      font-size: 1.18rem;
+      font-size: 1.24rem;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .steps-box {
+      background: var(--step-bg);
+      border: 1px solid #eef0f3;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .steps-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #374151;
       margin-bottom: 8px;
     }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-bottom: 16px;
+    .steps-list {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .steps-list li {
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .steps-list li:last-child {
+      margin-bottom: 0;
     }
 
     .meta {
@@ -252,7 +293,7 @@
   <header>
     <span class="badge">CURATED RECIPE COLLECTION</span>
     <h1>Classic American Dinner Ideas</h1>
-    <p>From 25-minute weeknight skillet meals to comforting Sunday classics—browse crowd-pleasing American home-cooked recipes or let our wheel decide for you.</p>
+    <p>From 25-minute weeknight skillet meals to comforting Sunday classics—browse crowd-pleasing American home-cooked recipes with quick step-by-step instructions, or let our wheel decide for you.</p>
     <a href="https://kitchengadgetshq.com/meal-decider" class="btn-primary">Spin the Full Meal Decider Wheel &rarr;</a>
   </header>
 
@@ -276,7 +317,15 @@
           <div>
             <span class="tag">30-MIN WEEKNIGHT</span>
             <h3>Skillet Chicken Fajitas</h3>
-            <p>Sliced chicken breast seared with bell peppers, sweet onions, chili powder, and cumin in a hot cast-iron skillet. Serve with warm tortillas and lime.</p>
+            <p class="card-desc">Sliced chicken breast seared with bell peppers and sweet onions in a hot cast-iron skillet, served with warm tortillas and fresh lime.</p>
+            <div class="steps-box">
+              <div class="steps-label">Quick Steps</div>
+              <ol class="steps-list">
+                <li><strong>Season &amp; Sear:</strong> Toss sliced chicken breast with chili powder, cumin, garlic powder, and salt, then sear in an oiled skillet for 6–7 minutes until cooked through.</li>
+                <li><strong>Sauté Veggies:</strong> Remove chicken, add sliced bell peppers and onions to the same hot pan, and cook 5 minutes until tender-crisp with charred edges.</li>
+                <li><strong>Combine &amp; Serve:</strong> Return chicken to the skillet with a squeeze of fresh lime juice and serve immediately in warm flour tortillas.</li>
+              </ol>
+            </div>
           </div>
           <div class="meta">Prep: 10m &bull; Cook: 15m &bull; Cast-Iron Skillet</div>
         </article>
@@ -285,7 +334,15 @@
           <div>
             <span class="tag">COMFORT CLASSIC</span>
             <h3>Homestyle Baked Meatloaf</h3>
-            <p>Juicy ground beef blended with breadcrumbs, herbs, and garlic, finished with a tangy brown-sugar ketchup glaze alongside creamy mashed potatoes.</p>
+            <p class="card-desc">Juicy ground beef blended with breadcrumbs, herbs, and garlic, finished with a tangy brown-sugar ketchup glaze.</p>
+            <div class="steps-box">
+              <div class="steps-label">Quick Steps</div>
+              <ol class="steps-list">
+                <li><strong>Mix Base:</strong> Gently combine ground beef, breadcrumbs, 1 beaten egg, diced onion, garlic, Worcestershire sauce, salt, and pepper without overmixing.</li>
+                <li><strong>Shape &amp; Bake:</strong> Form into a loaf in a lined baking pan and bake at 375&deg;F (190&deg;C) for 35 minutes.</li>
+                <li><strong>Glaze &amp; Rest:</strong> Brush top with a mix of ketchup and brown sugar, bake 15 minutes more until internal temp reaches 160&deg;F, and rest 10 minutes before slicing.</li>
+              </ol>
+            </div>
           </div>
           <div class="meta">Prep: 15m &bull; Cook: 50m &bull; Loaf Pan</div>
         </article>
@@ -294,7 +351,15 @@
           <div>
             <span class="tag">ONE-PAN MEAL</span>
             <h3>Sheet-Pan Sausage &amp; Veggies</h3>
-            <p>Smoked chicken or pork sausage roasted with baby potatoes, broccoli florets, and olive oil for effortless cleanup on busy weeknights.</p>
+            <p class="card-desc">Smoked sausage roasted alongside baby potatoes and broccoli florets on a single tray for effortless cleanup on busy weeknights.</p>
+            <div class="steps-box">
+              <div class="steps-label">Quick Steps</div>
+              <ol class="steps-list">
+                <li><strong>Roast Potatoes First:</strong> Toss halved baby potatoes with olive oil, paprika, and salt on a baking sheet; roast at 400&deg;F (200&deg;C) for 15 minutes.</li>
+                <li><strong>Add Sausage &amp; Broccoli:</strong> Scatter sliced smoked sausage and broccoli florets onto the sheet pan and drizzle lightly with oil.</li>
+                <li><strong>Finish Roasting:</strong> Bake another 12–15 minutes until broccoli edges are crispy and sausage is browned.</li>
+              </ol>
+            </div>
           </div>
           <div class="meta">Prep: 10m &bull; Cook: 25m &bull; Rimmed Baking Sheet</div>
         </article>
@@ -303,7 +368,15 @@
           <div>
             <span class="tag">HIGH PROTEIN</span>
             <h3>Garlic Butter Steak Bites</h3>
-            <p>Tender sirloin cubes seared to a golden crust and tossed in melted herb garlic butter. Pairs well with steamed green beans or rice.</p>
+            <p class="card-desc">Tender sirloin cubes seared to a golden crust and tossed in melted herb garlic butter. Pairs well with steamed green beans or rice.</p>
+            <div class="steps-box">
+              <div class="steps-label">Quick Steps</div>
+              <ol class="steps-list">
+                <li><strong>Prep &amp; Season:</strong> Pat 1-inch sirloin cubes completely dry with paper towels and season generously with kosher salt and black pepper.</li>
+                <li><strong>Hard Sear:</strong> Sear steak bites in a smoking-hot oiled skillet for 2–3 minutes per side until a deep brown crust forms.</li>
+                <li><strong>Baste with Butter:</strong> Lower heat, add butter, minced garlic, and fresh thyme, and toss for 1 minute until glossy before serving.</li>
+              </ol>
+            </div>
           </div>
           <div class="meta">Prep: 10m &bull; Cook: 10m &bull; Stainless or Cast-Iron Pan</div>
         </article>
@@ -312,7 +385,15 @@
           <div>
             <span class="tag">FAMILY FAVORITE</span>
             <h3>Creamy Baked Mac &amp; Cheese</h3>
-            <p>Elbow macaroni folded into a sharp cheddar and Gruyere cheese sauce, topped with toasted panko breadcrumbs and baked until bubbling.</p>
+            <p class="card-desc">Elbow macaroni folded into a sharp cheddar and Gruyere cheese sauce, topped with toasted panko breadcrumbs and baked until bubbling.</p>
+            <div class="steps-box">
+              <div class="steps-label">Quick Steps</div>
+              <ol class="steps-list">
+                <li><strong>Boil Pasta:</strong> Cook elbow macaroni in salted water for 1 minute less than package directions, then drain well.</li>
+                <li><strong>Make Cheese Sauce:</strong> Whisk butter and flour in a saucepan for 1 minute, slowly whisk in warm milk until thickened, then melt in shredded cheddar and Gruyere.</li>
+                <li><strong>Top &amp; Bake:</strong> Fold pasta into the sauce, transfer to a baking dish, top with buttered panko, and bake at 375&deg;F (190&deg;C) for 20 minutes.</li>
+              </ol>
+            </div>
           </div>
           <div class="meta">Prep: 15m &bull; Cook: 25m &bull; 9x13 Baking Dish</div>
         </article>
@@ -321,7 +402,15 @@
           <div>
             <span class="tag">LIGHT &amp; FRESH</span>
             <h3>Turkey Taco Stuffed Peppers</h3>
-            <p>Halved bell peppers filled with seasoned ground turkey, black beans, corn, and salsa, baked tender and finished with melted Monterey Jack.</p>
+            <p class="card-desc">Halved bell peppers filled with seasoned ground turkey, black beans, corn, and salsa, baked tender and topped with melted cheese.</p>
+            <div class="steps-box">
+              <div class="steps-label">Quick Steps</div>
+              <ol class="steps-list">
+                <li><strong>Soften Peppers:</strong> Place halved, seeded bell peppers cut-side up in a baking dish with a splash of water and bake at 375&deg;F (190&deg;C) for 15 minutes.</li>
+                <li><strong>Cook Filling:</strong> Brown lean ground turkey in a skillet with taco seasoning, then stir in rinsed black beans, corn, and chunky salsa.</li>
+                <li><strong>Stuff &amp; Melt:</strong> Spoon mixture into peppers, top with shredded Monterey Jack cheese, and bake 15 minutes until bubbly.</li>
+              </ol>
+            </div>
           </div>
           <div class="meta">Prep: 15m &bull; Cook: 30m &bull; Baking Dish</div>
         </article>

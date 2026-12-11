@@ -1,0 +1,21 @@
+{
+  "project": "Meal Decider",
+  "website": "https://kitchengadgetshq.com",
+  "tool_url": "https://kitchengadgetshq.com/meal-decider",
+  "categories": [
+    {
+      "name": "American Home-Cooked Classics",
+      "dishes": [
+        "Sheet Pan Meals",
+        "Tacos",
+        "Mac and Cheese",
+        "Slow Cooker Pot Roast",
+        "Chicken Pot Pie",
+        "Chili con Carne",
+        "Lasagna",
+        "Shrimp Scampi",
+        "Grilled Cheese & Tomato Soup"
+      ]
+    }
+  ]
+}
